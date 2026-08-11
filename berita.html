@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berita & Kegiatan - Balai Monitor Kelas II Padang</title>
+  
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/berita.css"> <!-- CSS khusus berita -->
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-tower-cell"></i>
+        <span>BALMON <strong>PADANG</strong></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Beranda</a>
+        <a href="tentang.html">Profil</a>
+        <a href="tugas.html">Tugas & Fungsi</a>
+        <a href="peta.html">Peta Spektrum</a>
+        <a href="edukasi.html">Edukasi</a>
+        <a href="berita.html" class="active">Berita</a>
+        <a href="kontak.html" class="btn-primary">Hubungi Kami</a>
+      </nav>
+
+      <!-- Hamburger Menu (Mobile) -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Page Header Banner -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Berita & Informasi Publik</h1>
+      <p>Dapatkan update kegiatan penertiban, pemantauan frekuensi, sosialisasi perizinan, dan pengumuman resmi Balai Monitor Spektrum Frekuensi Radio Kelas II Padang.</p>
+    </div>
+  </section>
+
+  <!-- Main News Section -->
+  <section class="news-section section-padding">
+    <div class="container">
+
+      <!-- Filter Kategori & Search Bar -->
+      <div class="news-toolbar reveal">
+        <div class="news-categories">
+          <button class="news-cat-btn active" data-category="all">Semua Berita</button>
+          <button class="news-cat-btn" data-category="penertiban">Penertiban & Pengawasan</button>
+          <button class="news-cat-btn" data-category="sosialisasi">Sosialisasi & Edukasi</button>
+          <button class="news-cat-btn" data-category="pengumuman">Pengumuman Resmi</button>
+        </div>
+
+        <div class="news-search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="newsSearchInput" placeholder="Cari judul berita...">
+        </div>
+      </div>
+
+      <!-- Grid Kartu Berita -->
+      <div class="news-grid" id="newsGrid">
+
+        <!-- Berita 1 -->
+        <article class="news-card reveal" data-category="penertiban">
+          <div class="news-thumb">
+            <span class="news-badge badge-danger">Penertiban</span>
+            <div class="thumb-placeholder"><i class="fa-solid fa-radio"></i></div>
+          </div>
+          <div class="news-body">
+            <div class="news-meta">
+              <span><i class="fa-regular fa-calendar"></i> 14 Juli 2026</span>
+              <span><i class="fa-regular fa-user"></i> Humas Balmon</span>
+            </div>
+            <h3 class="news-title">Balmon Padang Gelar Penertiban Pemancar Radio Tanpa Izin di Wilayah Pesisir Selatan</h3>
+            <p class="news-excerpt">Tim penertiban spektrum frekuensi radio melakukan penindakan terhadap beberapa stasiun pemancar ilegal yang memicu gangguan siaran penerbangan...</p>
+            <button class="btn-read-more" data-id="1">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </article>
+
+        <!-- Berita 2 -->
+        <article class="news-card reveal" data-category="sosialisasi">
+          <div class="news-thumb">
+            <span class="news-badge badge-info">Sosialisasi</span>
+            <div class="thumb-placeholder"><i class="fa-solid fa-tower-broadcast"></i></div>
+          </div>
+          <div class="news-body">
+            <div class="news-meta">
+              <span><i class="fa-regular fa-calendar"></i> 02 Juni 2026</span>
+              <span><i class="fa-regular fa-user"></i> Tim SDPPI</span>
+            </div>
+            <h3 class="news-title">Sosialisasi Penggunaan Izin Stasiun Radio (ISR) bagi Pengelola Radio Komunitas di Sumbar</h3>
+            <p class="news-excerpt">Guna meningkatkan kesadaran hukum penggunaan frekuensi radio, Balmon Padang mengundang belasan operator radio komunitas dalam workshop perizinan...</p>
+            <button class="btn-read-more" data-id="2">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </article>
+
+        <!-- Berita 3 -->
+        <article class="news-card reveal" data-category="pengumuman">
+          <div class="news-thumb">
+            <span class="news-badge badge-warning">Pengumuman</span>
+            <div class="thumb-placeholder"><i class="fa-solid fa-bullhorn"></i></div>
+          </div>
+          <div class="news-body">
+            <div class="news-meta">
+              <span><i class="fa-regular fa-calendar"></i> 20 Mei 2026</span>
+              <span><i class="fa-regular fa-user"></i> Sekretariat</span>
+            </div>
+            <h3 class="news-title">Himbauan Penggunaan Perangkat Penguat Sinyal (Repeater) Berstandar Sertifikasi Kominfo</h3>
+            <p class="news-excerpt">Masyarakat dihimbau tidak membeli atau memasang perangkat penguat sinyal seluler rakitan ilegal yang tidak bersertifikat karena dapat merusak jaringan...</p>
+            <button class="btn-read-more" data-id="3">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </article>
+
+        <!-- Berita 4 -->
+        <article class="news-card reveal" data-category="penertiban">
+          <div class="news-thumb">
+            <span class="news-badge badge-danger">Penertiban</span>
+            <div class="thumb-placeholder"><i class="fa-solid fa-plane"></i></div>
+          </div>
+          <div class="news-body">
+            <div class="news-meta">
+              <span><i class="fa-regular fa-calendar"></i> 11 April 2026</span>
+              <span><i class="fa-regular fa-user"></i> Tim Pemantauan</span>
+            </div>
+            <h3 class="news-title">Monitoring Frekuensi Aviation: Amankan Komunikasi Penerbangan Bandara Minangkabau</h3>
+            <p class="news-excerpt">Pemeriksaan intensif dilakukan di sekitar koridor penerbangan BIM untuk memastikan bebas dari interferensi gelombang frekuensi liar pada kanal VHF...</p>
+            <button class="btn-read-more" data-id="4">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </article>
+
+        <!-- Berita 5 -->
+        <article class="news-card reveal" data-category="sosialisasi">
+          <div class="news-thumb">
+            <span class="news-badge badge-info">Sosialisasi</span>
+            <div class="thumb-placeholder"><i class="fa-solid fa-graduation-cap"></i></div>
+          </div>
+          <div class="news-body">
+            <div class="news-meta">
+              <span><i class="fa-regular fa-calendar"></i> 18 Maret 2026</span>
+              <span><i class="fa-regular fa-user"></i> Edukasi Balmon</span>
+            </div>
+            <h3 class="news-title">Edukasi Spektrum Radio Goes to Campus: Kenalkan Pemanfaatan Sinyal Nirkabel yang Aman</h3>
+            <p class="news-excerpt">Balmon Padang menyelenggarakan kuliah umum interaktif bersama para mahasiswa teknik elektro mengenai regulasi dan tantangan alokasi spektrum 5G...</p>
+            <button class="btn-read-more" data-id="5">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </article>
+
+        <!-- Berita 6 -->
+        <article class="news-card reveal" data-category="pengumuman">
+          <div class="news-thumb">
+            <span class="news-badge badge-warning">Pengumuman</span>
+            <div class="thumb-placeholder"><i class="fa-solid fa-certificate"></i></div>
+          </div>
+          <div class="news-body">
+            <div class="news-meta">
+              <span><i class="fa-regular fa-calendar"></i> 05 Februari 2026</span>
+              <span><i class="fa-regular fa-user"></i> Layanan ISR</span>
+            </div>
+            <h3 class="news-title">Jadwal Pelayanan Konsultasi Permohonan Izin Stasiun Radio (ISR) Online Tahun 2026</h3>
+            <p class="news-excerpt">Informasi perpanjangan dan pengajuan ISR kini dapat diakses penuh secara daring melalui portal resmi SIMS SDPPI Kominfo...</p>
+            <button class="btn-read-more" data-id="6">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Pesan Jika Berita Tidak Ditemukan -->
+      <div class="news-not-found hidden" id="newsNotFound">
+        <i class="fa-solid fa-newspaper"></i>
+        <h3>Berita tidak ditemukan</h3>
+        <p>Coba gunakan kata kunci pencarian lain atau pilih kategori berita yang berbeda.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Modal Pop-up Detail Berita -->
+  <div class="news-modal" id="newsModal">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-content">
+      <button class="modal-close-btn" id="modalCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-body" id="modalBody">
+        <!-- Konten berita diisi dinamis via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-info">
+        <h3>BALMON PADANG</h3>
+        <p>Balai Monitor Spektrum Frekuensi Radio Kelas II Padang - Direktorat Jenderal SDIPI Kominfo RI.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigasi Cepat</h4>
+        <ul>
+          <li><a href="tentang.html">Profil Organisasi</a></li>
+          <li><a href="peta.html">Peta Alokasi Spektrum</a></li>
+          <li><a href="edukasi.html">Materi Edukasi</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Kontak Resmi</h4>
+        <p><i class="fa-solid fa-location-dot"></i> Padang, Sumatera Barat</p>
+        <p><i class="fa-solid fa-envelope"></i> balmon.padang@kominfo.go.id</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Balai Monitor Spektrum Frekuensi Radio Kelas II Padang. Hak Cipta Dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- Custom Scripts -->
+  <script src="js/script.js"></script>
+  <script src="js/berita.js"></script>
+</body>
+</html>

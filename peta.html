@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Alokasi Spektrum Frekuensi - Balai Monitor Kelas II Padang</title>
+  
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/peta.css"> <!-- CSS khusus peta -->
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-tower-cell"></i>
+        <span>BALMON <strong>PADANG</strong></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Beranda</a>
+        <a href="tentang.html">Profil</a>
+        <a href="tugas.html">Tugas & Fungsi</a>
+        <a href="peta.html" class="active">Peta Spektrum</a>
+        <a href="edukasi.html">Edukasi</a>
+        <a href="berita.html">Berita</a>
+        <a href="kontak.html" class="btn-primary">Hubungi Kami</a>
+      </nav>
+
+      <!-- Hamburger Menu (Mobile) -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Page Header Banner -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Peta Alokasi Spektrum Frekuensi Radio</h1>
+      <p>Pahami pembagian rentang frekuensi radio (Hz to GHz) di Indonesia dan peruntukannya untuk berbagai layanan telekomunikasi publik dan industri.</p>
+    </div>
+  </section>
+
+  <!-- Main Content: Visual Pemetaan Interaktif & Tabel -->
+  <section class="spectrum-section section-padding">
+    <div class="container">
+      
+      <!-- Visual Interactive Spectrum Mapper -->
+      <div class="interactive-card reveal">
+        <div class="card-header-flex">
+          <div>
+            <h2><i class="fa-solid fa-chart-bar"></i> Visualisasi Pita Frekuensi Interaktif</h2>
+            <p>Klik salah satu rentang pita frekuensi di bawah ini untuk melihat detail peruntukannya.</p>
+          </div>
+          <!-- Quick Filter Buttons -->
+          <div class="spectrum-filter">
+            <button class="filter-btn active" data-filter="all">Semua</button>
+            <button class="filter-btn" data-filter="broadcast">Penyiaran</button>
+            <button class="filter-btn" data-filter="cellular">Seluler / 4G / 5G</button>
+            <button class="filter-btn" data-filter="aviation">Penerbangan / Maritim</button>
+          </div>
+        </div>
+
+        <!-- Bar Visual Frekuensi -->
+        <div class="spectrum-bar-container">
+          <div class="spectrum-bar">
+            <div class="bar-segment aviation" data-id="vlf-hf" data-category="aviation">
+              <span>VLF - HF</span>
+              <small>3 kHz - 30 MHz</small>
+            </div>
+            <div class="bar-segment broadcast" data-id="vhf-broadcast" data-category="broadcast">
+              <span>FM Radio / TV</span>
+              <small>88 - 108 MHz</small>
+            </div>
+            <div class="bar-segment aviation" data-id="vhf-air" data-category="aviation">
+              <span>Airband</span>
+              <small>108 - 137 MHz</small>
+            </div>
+            <div class="bar-segment cellular" data-id="uhf-cell" data-category="cellular">
+              <span>3G / 4G LTE</span>
+              <small>700 - 2100 MHz</small>
+            </div>
+            <div class="bar-segment cellular" data-id="shf-5g" data-category="cellular">
+              <span>5G / Wi-Fi</span>
+              <small>2.4 - 5 GHz</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail Box Interaktif -->
+        <div class="spectrum-detail-box" id="spectrumDetailBox">
+          <div class="detail-placeholder">
+            <i class="fa-solid fa-hand-pointer"></i>
+            <p>Pilih atau klik salah satu pita frekuensi di atas untuk melihat detail lengkap penggunaannya.</p>
+          </div>
+          <div class="detail-content hidden" id="detailContent">
+            <span class="detail-badge" id="detailBadge">Kategori</span>
+            <h3 id="detailTitle">Judul Rentang Frekuensi</h3>
+            <p id="detailRange"><strong>Rentang:</strong> 0 - 0 MHz</p>
+            <p id="detailDesc">Deskripsi penggunaan frekuensi...</p>
+            <div class="detail-applications">
+              <strong>Contoh Penggunaan:</strong>
+              <ul id="detailAppsList"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Alokasi Spektrum -->
+      <div class="table-card reveal">
+        <div class="table-header">
+          <h2><i class="fa-solid fa-table-list"></i> Tabel Alokasi Spektrum Frekuensi Indonesia</h2>
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="tableSearch" placeholder="Cari frekuensi / kegunaan (misal: FM, 4G, Maritim)...">
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="spectrum-table" id="spectrumTable">
+            <thead>
+              <tr>
+                <th>Rentang Frekuensi</th>
+                <th>Sebutan Pita (Band)</th>
+                <th>Alokasi Utama / Penggunaan</th>
+                <th>Status Pengawasan Balmon</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-category="broadcast">
+                <td><span class="freq-badge">535 - 1605 kHz</span></td>
+                <td>AM Radio (MF)</td>
+                <td>Radio Penyiaran AM (Amplitude Modulation) & Pelayaran Laut</td>
+                <td><span class="status-badge priority-low">Rutin</span></td>
+              </tr>
+              <tr data-category="broadcast">
+                <td><span class="freq-badge">87.5 - 108 MHz</span></td>
+                <td>FM Radio (VHF)</td>
+                <td>Radio Penyiaran Komersial & Komunitas FM</td>
+                <td><span class="status-badge priority-high">Prioritas Tinggi</span></td>
+              </tr>
+              <tr data-category="aviation">
+                <td><span class="freq-badge">108 - 137 MHz</span></td>
+                <td>VHF Aviation Band</td>
+                <td>Komunikasi Penerbangan Sipil & Navigasi Bandara</td>
+                <td><span class="status-badge priority-critical">Kritis / Vital</span></td>
+              </tr>
+              <tr data-category="aviation">
+                <td><span class="freq-badge">156 - 174 MHz</span></td>
+                <td>VHF Marine Band</td>
+                <td>Komunikasi Kapal Laut / Maritim & Tim SAR</td>
+                <td><span class="status-badge priority-critical">Kritis / Vital</span></td>
+              </tr>
+              <tr data-category="broadcast">
+                <td><span class="freq-badge">478 - 694 MHz</span></td>
+                <td>UHF TV Digital</td>
+                <td>Siaran Televisi Digital Terrestrial (DVB-T2)</td>
+                <td><span class="status-badge priority-medium">Pengawasan Aktif</span></td>
+              </tr>
+              <tr data-category="cellular">
+                <td><span class="freq-badge">700 / 800 / 900 MHz</span></td>
+                <td>UHF Cellular Band</td>
+                <td>Jaringan Operator Seluler GSM / 3G / 4G LTE</td>
+                <td><span class="status-badge priority-high">Prioritas Tinggi</span></td>
+              </tr>
+              <tr data-category="cellular">
+                <td><span class="freq-badge">1.8 / 2.1 / 2.3 GHz</span></td>
+                <td>SHF Cellular & Broadband</td>
+                <td>Layanan Internet Broadband Seluler & Wireless Access</td>
+                <td><span class="status-badge priority-high">Prioritas Tinggi</span></td>
+              </tr>
+              <tr data-category="cellular">
+                <td><span class="freq-badge">2.4 GHz & 5.8 GHz</span></td>
+                <td>ISM / Unlicensed Band</td>
+                <td>Perangkat Wi-Fi, Bluetooth, Drone, & Radio Komunitas Bebas Izin</td>
+                <td><span class="status-badge priority-low">Standardisasi Perangkat</span></td>
+              </tr>
+              <tr data-category="cellular">
+                <td><span class="freq-badge">3.5 GHz & 28 GHz</span></td>
+                <td>SHF / EHF 5G Band</td>
+                <td>Infrastruktur Jaringan Ultra Fast 5G Broadband</td>
+                <td><span class="status-badge priority-medium">Pengawasan Aktif</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-info">
+        <h3>BALMON PADANG</h3>
+        <p>Balai Monitor Spektrum Frekuensi Radio Kelas II Padang - Direktorat Jenderal SDIPI Kominfo RI.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigasi Cepat</h4>
+        <ul>
+          <li><a href="tentang.html">Profil Organisasi</a></li>
+          <li><a href="peta.html">Peta Alokasi Spektrum</a></li>
+          <li><a href="edukasi.html">Materi Edukasi</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Kontak Resmi</h4>
+        <p><i class="fa-solid fa-location-dot"></i> Padang, Sumatera Barat</p>
+        <p><i class="fa-solid fa-envelope"></i> balmon.padang@kominfo.go.id</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Balai Monitor Spektrum Frekuensi Radio Kelas II Padang. Hak Cipta Dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- Custom Scripts -->
+  <script src="js/script.js"></script>
+  <script src="js/peta.js"></script>
+</body>
+</html>

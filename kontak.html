@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak & Pengaduan - Balai Monitor Kelas II Padang</title>
+  
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/kontak.css">
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-tower-cell"></i>
+        <span>BALMON <strong>PADANG</strong></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Beranda</a>
+        <a href="tentang.html">Profil</a>
+        <a href="tugas.html">Tugas & Fungsi</a>
+        <a href="peta.html">Peta Spektrum</a>
+        <a href="edukasi.html">Edukasi</a>
+        <a href="berita.html">Berita</a>
+        <a href="kontak.html" class="btn-primary active">Hubungi Kami</a>
+      </nav>
+
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Page Header Banner -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Layanan Kontak & Pengaduan</h1>
+      <p>Sampaikan laporan gangguan frekuensi (interferensi), pengaduan penguat sinyal ilegal, konsultasi Izin Stasiun Radio (ISR), atau pertanyaan umum kepada tim Balmon Padang.</p>
+    </div>
+  </section>
+
+  <!-- Main Content Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="contact-wrapper">
+
+       <!-- Informasi Kantor & Peta -->
+<div class="contact-info-card reveal">
+  <h2>Informasi Kantor</h2>
+  <p>Silakan hubungi atau kunjungi kantor kami pada jam operasional kerja resmi. Balai Monitor Kelas II Padang beroperasi di bawah Kementerian Komunikasi dan Digital (Kemkomdigi).</p>
+
+  <div class="info-list">
+    <div class="info-item">
+      <div class="icon-box"><i class="fa-solid fa-location-dot"></i></div>
+      <div>
+        <h4>Alamat Kantor</h4>
+        <p>Jl. TPA/TPU, Kel. Balai Gadang, Kec. Koto Tangah, Kota Padang, Sumatera Barat 25586</p>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <div class="icon-box"><i class="fa-solid fa-clock"></i></div>
+      <div>
+        <h4>Jam Pelayanan Publik</h4>
+        <p>Senin – Kamis: 08.00 – 16.00 WIB<br>
+           Jumat: 08.00 – 16.30 WIB<br>
+           Sabtu – Minggu: Tutup (Hari Libur)</p>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <div class="icon-box"><i class="fa-solid fa-phone"></i></div>
+      <div>
+        <h4>Telepon Kantor</h4>
+        <p>+62 751 8962111</p>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <div class="icon-box"><i class="fa-solid fa-globe"></i></div>
+      <div>
+        <h4>Situs Web Resmi</h4>
+        <p><a href="https://share.google/Q1YMJFAQdcr8b7wwd" target="_blank" rel="noopener noreferrer">Direktorat Jenderal SDPPI / Postel</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Maps Embedded -->
+  <div class="map-container">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15959.351234567!2d100.355123!3d-0.832145!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMMKwNDknNTUuNyJTIDEwMMKwMjEnMTguNCJF!5e0!3m2!1sid!2sid!4v1680000000000!5m2!1sid!2sid" 
+      width="100%" 
+      height="220" 
+      style="border:0;" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Peta Lokasi Balmon Padang - Balai Gadang">
+    </iframe>
+  </div>
+</div>
+        <!-- Formulir Pengaduan -->
+        <div class="contact-form-card reveal">
+          <h2>Formulir Layanan & Pengaduan</h2>
+          <p>Isi formulir di bawah ini secara lengkap untuk percepatan penanganan laporan Anda.</p>
+
+          <!-- Alert Pesan Berhasil/Gagal -->
+          <div id="formAlert" class="alert-box" style="display: none;"></div>
+
+          <!-- Form Action terhubung ke FormSubmit -->
+          <form id="complaintForm" action="https://script.google.com/macros/s/AKfycbzH9oGko-nxIUJRbKJU0oLdfqhs5vuyN3OUctcDzSGNvcA7dwcDLi6ilv2bizIndYrTHQ/exec" method="POST" novalidate>
+            
+            <!-- Hidden Fields Konfigurasi FormSubmit -->
+            <input type="hidden" name="_subject" value="[PENGADUAN BARU] Website Balmon Padang">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+
+            <div class="form-group">
+              <label for="namaLengkap">Nama Lengkap <span class="req">*</span></label>
+              <input type="text" id="namaLengkap" name="Nama Lengkap" placeholder="Masukkan nama lengkap Anda" required>
+              <span class="error-msg" id="errNama"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Alamat Email <span class="req">*</span></label>
+                <input type="email" id="email" name="Email Pelapor" placeholder="contoh@email.com" required>
+                <span class="error-msg" id="errEmail"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="telepon">Nomor WhatsApp / HP <span class="req">*</span></label>
+                <input type="tel" id="telepon" name="No WhatsApp/HP" placeholder="081234567890" required>
+                <span class="error-msg" id="errTelepon"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="kategori">Kategori Kebutuhan <span class="req">*</span></label>
+              <select id="kategori" name="Kategori Layanan" required>
+                <option value="">-- Pilih Kategori --</option>
+                <option value="Interferensi">Laporan Interferensi / Gangguan Frekuensi</option>
+                <option value="PenguatanSinyalIlegal">Pengaduan Repeater / Penguat Sinyal Ilegal</option>
+                <option value="LayananISR">Konsultasi Izin Stasiun Radio (ISR)</option>
+                <option value="InformasiUmum">Permohonan Informasi / Pertanyaan Umum</option>
+              </select>
+              <span class="error-msg" id="errKategori"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="lokasi">Lokasi Kejadian / Alamat Pelapor <span class="req">*</span></label>
+              <input type="text" id="lokasi" name="Lokasi Kejadian" placeholder="Kota/Kabupaten dan Alamat Detail" required>
+              <span class="error-msg" id="errLokasi"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="pesan">Detail Pesan / Deskripsi Gangguan <span class="req">*</span></label>
+              <textarea id="pesan" name="Detail Pesan" rows="5" placeholder="Jelaskan secara singkat jenis gangguan, frekuensi (jika diketahui), dan waktu terjadinya gangguan..." required></textarea>
+              <span class="error-msg" id="errPesan"></span>
+            </div>
+
+            <button type="submit" class="btn-submit" id="btnSubmit">
+              <i class="fa-solid fa-paper-plane"></i> Kirim Laporan
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-info">
+        <h3>BALMON PADANG</h3>
+        <p>Balai Monitor Spektrum Frekuensi Radio Kelas II Padang - Ditjen SDPPI Kominfo RI.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigasi Cepat</h4>
+        <ul>
+          <li><a href="tentang.html">Profil Organisasi</a></li>
+          <li><a href="tugas.html">Tugas & Fungsi</a></li>
+          <li><a href="peta.html">Peta Alokasi Spektrum</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Kontak Resmi</h4>
+        <p><i class="fa-solid fa-location-dot"></i> Padang, Sumatera Barat</p>
+        <p><i class="fa-solid fa-envelope"></i> balmon.padang@kominfo.go.id</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Balai Monitor Spektrum Frekuensi Radio Kelas II Padang. Hak Cipta Dilindungi.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/kontak.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edukasi Spektrum Radio - Balai Monitor Kelas II Padang</title>
+  
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/edukasi.css"> <!-- CSS khusus edukasi -->
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-tower-cell"></i>
+        <span>BALMON <strong>PADANG</strong></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Beranda</a>
+        <a href="tentang.html">Profil</a>
+        <a href="tugas.html">Tugas & Fungsi</a>
+        <a href="peta.html">Peta Spektrum</a>
+        <a href="edukasi.html" class="active">Edukasi</a>
+        <a href="berita.html">Berita</a>
+        <a href="kontak.html" class="btn-primary">Hubungi Kami</a>
+      </nav>
+
+      <!-- Hamburger Menu (Mobile) -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Page Header Banner -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Pusat Edukasi Spektrum Frekuensi Radio</h1>
+      <p>Mengenal jalan tol nirkabel yang menghubungkan ponsel, siaran TV, radio, penerbangan, dan komunikasi darurat di sekitar kita.</p>
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <section class="edu-section section-padding">
+    <div class="container">
+
+      <!-- Analogi Sederhana: Spektrum seperti Jalan Tol -->
+      <div class="analogy-card reveal">
+        <div class="analogy-icon">
+          <i class="fa-solid fa-road"></i>
+        </div>
+        <div class="analogy-content">
+          <h2>Apa itu Spektrum Frekuensi Radio?</h2>
+          <p>Bayangkan spektrum frekuensi radio seperti <strong>Jalan Tol Multijalur Ghaib</strong> di udara:</p>
+          <div class="analogy-grid">
+            <div class="analogy-item">
+              <i class="fa-solid fa-car"></i>
+              <h4>Pengguna (Kendaraan)</h4>
+              <p>Stasiun Radio FM, Sinyal HP (4G/5G), Wi-Fi, dan Radar Pesawat adalah kendaraan yang melintas.</p>
+            </div>
+            <div class="analogy-item">
+              <i class="fa-solid fa-layer-group"></i>
+              <h4>Frekuensi (Jalur/Lajur)</h4>
+              <p>Setiap layanan memiliki jalurnya sendiri (Hz/MHz/GHz). Jika dua kendaraan menggunakan lajur sama, terjadi tabrakan (<strong>Interferensi Sinyal</strong>).</p>
+            </div>
+            <div class="analogy-item">
+              <i class="fa-solid fa-user-shield"></i>
+              <h4>Balmon (Polisi Lalu Lintas)</h4>
+              <p>Balmon Padang bertugas memantau agar tidak ada "kendaraan liar" tanpa izin yang menyerobot lajur lain.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modul Interaktif 1: Simulator Gelombang Radio -->
+      <div class="module-card reveal">
+        <div class="module-header">
+          <span class="module-tag"><i class="fa-solid fa-sliders"></i> Modul Interaktif 1</span>
+          <h2>Simulasi Hubungan Frekuensi vs Jangkauan Sinyal</h2>
+          <p>Geser nilai frekuensi di bawah ini untuk melihat perubahan bentuk gelombang, daya tembus, dan jangkauan sinyalnya.</p>
+        </div>
+
+        <div class="simulator-wrapper">
+          <div class="sim-controls">
+            <label for="freqRange">Pilih / Geser Frekuensi: <strong id="freqValueDisplay">100 MHz</strong></label>
+            <input type="range" id="freqRange" min="1" max="100" value="30" step="1">
+            <div class="sim-presets">
+              <button class="preset-btn" data-val="10">Radio AM (1 MHz)</button>
+              <button class="preset-btn active" data-val="30">Radio FM (100 MHz)</button>
+              <button class="preset-btn" data-val="60">Sinyal 4G (1.8 GHz)</button>
+              <button class="preset-btn" data-val="90">Wi-Fi / 5G (5 GHz)</button>
+            </div>
+          </div>
+
+          <!-- Canvas Visualizer Gelombang -->
+          <div class="canvas-container">
+            <canvas id="waveCanvas"></canvas>
+          </div>
+
+          <!-- Status Karakteristik Sinyal -->
+          <div class="sim-status-grid">
+            <div class="status-box">
+              <i class="fa-solid fa-arrows-left-right"></i>
+              <small>Panjang Gelombang</small>
+              <strong id="wavelengthText">Panjang (Beberapa Meter)</strong>
+            </div>
+            <div class="status-box">
+              <i class="fa-solid fa-route"></i>
+              <small>Jangkauan Sinyal</small>
+              <strong id="distanceText">Jauh (Sangat Luas)</strong>
+            </div>
+            <div class="status-box">
+              <i class="fa-solid fa-building"></i>
+              <small>Daya Tembus Penghalang</small>
+              <strong id="penetrationText">Kuat Menembus Tembok/Pohon</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modul 2: Kenapa Harus Berizin? (Bahaya Interferensi) -->
+      <div class="hazard-section reveal">
+        <div class="section-title">
+          <h2>Mengapa Penggunaan Frekuensi Wajib Berizin?</h2>
+          <p>Penggunaan perangkat penerancar tanpa izin (ilegal) berdampak serius pada fasilitas publik dan keselamatan jiwa.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="hazard-card">
+            <div class="hazard-icon danger"><i class="fa-solid fa-plane-slash"></i></div>
+            <h3>Gangguan Penerbangan</h3>
+            <p>Sinyal radio pemancar ilegal dapat mengganggu frekuensi komunikasi pilot dengan Air Traffic Control (ATC) di Bandara Minangkabau.</p>
+          </div>
+
+          <div class="hazard-card">
+            <div class="hazard-icon warning"><i class="fa-solid fa-phone-slash"></i></div>
+            <h3>Sinyal HP Dropped Call</h3>
+            <p>Penggunaan penguat sinyal HP (repeater ilegal) yang tidak terstandar justru merusak kualitas sinyal tetangga sekitar.</p>
+          </div>
+
+          <div class="hazard-card">
+            <div class="hazard-icon info"><i class="fa-solid fa-ship"></i></div>
+            <h3>Gangguan Navigasi Laut</h3>
+            <p>Interferensi pada frekuensi maritim (VHF Marine) menghambat panggilan darurat SOS dari nelayan dan kapal niaga.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modul Interaktif 2: Kuis Uji Pemahaman Awam -->
+      <div class="module-card quiz-card reveal">
+        <div class="module-header text-center">
+          <span class="module-tag"><i class="fa-solid fa-circle-question"></i> Modul Interaktif 2</span>
+          <h2>Kuis Singkat Paham Spektrum Radio</h2>
+          <p>Uji pemahaman Anda mengenai aturan frekuensi radio melalui 3 pertanyaan sederhana ini.</p>
+        </div>
+
+        <div class="quiz-wrapper" id="quizContainer">
+          <div class="quiz-question" id="quizQuestion">Memuat pertanyaan...</div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback hidden" id="quizFeedback"></div>
+          <div class="quiz-footer">
+            <span id="quizScore">Skor: 0 / 3</span>
+            <button id="nextQuizBtn" class="btn btn-amber hidden">Pertanyaan Berikutnya <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-info">
+        <h3>BALMON PADANG</h3>
+        <p>Balai Monitor Spektrum Frekuensi Radio Kelas II Padang - Direktorat Jenderal SDIPI Kominfo RI.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigasi Cepat</h4>
+        <ul>
+          <li><a href="tentang.html">Profil Organisasi</a></li>
+          <li><a href="peta.html">Peta Alokasi Spektrum</a></li>
+          <li><a href="edukasi.html">Materi Edukasi</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Kontak Resmi</h4>
+        <p><i class="fa-solid fa-location-dot"></i> Padang, Sumatera Barat</p>
+        <p><i class="fa-solid fa-envelope"></i> balmon.padang@kominfo.go.id</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Balai Monitor Spektrum Frekuensi Radio Kelas II Padang. Hak Cipta Dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- Custom Scripts -->
+  <script src="js/script.js"></script>
+  <script src="js/edukasi.js"></script>
+</body>
+</html>

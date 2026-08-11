@@ -1,0 +1,305 @@
+/* ==========================================
+   PAGE HEADER
+   ========================================== */
+.page-header {
+  background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-teal) 100%);
+  color: var(--color-white);
+  padding: 60px 0;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.page-header p {
+  font-size: 1rem;
+  opacity: 0.9;
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   ABOUT OVERVIEW & STATS
+   ========================================== */
+.about-overview {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.sub-title {
+  color: var(--color-teal);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+.about-text h2 {
+  color: var(--color-navy);
+  font-size: 1.8rem;
+  margin: 8px 0 15px 0;
+}
+
+.about-text p {
+  color: var(--color-gray);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.about-stats-card {
+  background-color: var(--color-bg);
+  padding: 30px;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-left: 5px solid var(--color-teal);
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.stat-item i {
+  font-size: 2.2rem;
+  color: var(--color-amber);
+}
+
+.stat-item h3 {
+  color: var(--color-navy);
+  font-size: 1.15rem;
+  margin-bottom: 2px;
+}
+
+.stat-item p {
+  font-size: 0.85rem;
+  color: var(--color-gray);
+  margin: 0;
+}
+
+/* ==========================================
+   VISI MISI BOXES
+   ========================================== */
+.vision-mission-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.vision-box, .mission-box {
+  background-color: var(--color-white);
+  padding: 35px 30px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.box-icon {
+  width: 50px;
+  height: 50px;
+  background-color: rgba(43, 122, 120, 0.1);
+  color: var(--color-teal);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 18px;
+}
+
+.vision-box h2, .mission-box h2 {
+  color: var(--color-navy);
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+}
+
+.vision-box p {
+  color: var(--color-dark);
+  font-style: italic;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.mission-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.mission-box li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+  color: var(--color-dark);
+  line-height: 1.5;
+}
+
+.mission-box li i {
+  color: var(--color-teal);
+  margin-top: 3px;
+  font-size: 0.85rem;
+}
+
+/* ==========================================
+   STRUKTUR ORGANISASI
+   ========================================== */
+.structure-section {
+  text-align: center;
+}
+
+.structure-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.tree-node {
+  background-color: var(--color-white);
+  padding: 20px 25px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid #CBD5E1;
+  text-align: center;
+  max-width: 320px;
+  width: 100%;
+}
+
+.tree-node.leader {
+  border-top: 4px solid var(--color-amber);
+}
+
+.tree-node i {
+  font-size: 1.5rem;
+  color: var(--color-teal);
+  margin-bottom: 8px;
+}
+
+.tree-node h4 {
+  color: var(--color-navy);
+  margin-bottom: 4px;
+}
+
+.tree-node small, .tree-node p {
+  font-size: 0.8rem;
+  color: var(--color-gray);
+  margin: 0;
+}
+
+.tree-line-v {
+  width: 2px;
+  height: 30px;
+  background-color: #CBD5E1;
+}
+
+.tree-sub-grid {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ==========================================
+   TUGAS POKOK & FUNGSI (TUGAS.HTML)
+   ========================================== */
+.main-duty-card {
+  background: linear-gradient(135deg, var(--color-navy) 0%, #1E293B 100%);
+  color: var(--color-white);
+  padding: 40px;
+  border-radius: var(--radius-md);
+  margin-bottom: 50px;
+  box-shadow: var(--shadow-hover);
+}
+
+.duty-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--color-amber);
+  color: var(--color-white);
+  padding: 4px 14px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.main-duty-card h2 {
+  font-size: 1.5rem;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.main-duty-card p {
+  opacity: 0.85;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Fungsi Card */
+.func-card {
+  background-color: var(--color-white);
+  padding: 30px 25px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  transition: var(--transition);
+}
+
+.func-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.func-num {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #F1F5F9;
+  z-index: 1;
+}
+
+.func-card i {
+  font-size: 2rem;
+  color: var(--color-teal);
+  margin-bottom: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+.func-card h3 {
+  color: var(--color-navy);
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.func-card p {
+  font-size: 0.88rem;
+  color: var(--color-gray);
+  line-height: 1.6;
+  position: relative;
+  z-index: 2;
+}
+
+/* Responsive */
+@media screen and (max-width: 850px) {
+  .about-overview, .vision-mission-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
